@@ -91,19 +91,29 @@ openLoveNotesBtn.addEventListener("click", () => {
    Clears the current text, then types the new one out letter
    by letter for a soft, romantic reveal.
 ----------------------------------------------------------- */
+let typingTimeout = null;
+
 function typewriterEffect(targetEl, message, speed = 28) {
+  // Stop any previous typewriter animation before starting a new one
+  if (typingTimeout) {
+    clearTimeout(typingTimeout);
+  }
+
   targetEl.classList.add("typing");
   targetEl.textContent = "";
+
   let i = 0;
 
   function typeNextChar() {
     if (i < message.length) {
       targetEl.textContent += message.charAt(i);
       i++;
-      setTimeout(typeNextChar, speed);
+      typingTimeout = setTimeout(typeNextChar, speed);
     } else {
-      // typing finished — remove the blinking caret after a short pause
-      setTimeout(() => targetEl.classList.remove("typing"), 600);
+      typingTimeout = setTimeout(() => {
+        targetEl.classList.remove("typing");
+        typingTimeout = null;
+      }, 600);
     }
   }
 
