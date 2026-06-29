@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Favorite Girl, Tenaya Smith</title>
+
+  <!-- Google Fonts: Playfair Display for elegant headings, Poppins for soft readable body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background layer: floating hearts + sparkles drift behind everything on the page -->
+  <div class="bg-decor" id="bgDecor" aria-hidden="true"></div>
+
+  <!-- Cursor sparkle trail (decorative, hidden from screen readers) -->
+  <div class="cursor-sparkle-layer" id="cursorSparkleLayer" aria-hidden="true"></div>
+
+  <!-- ============================= -->
+  <!-- 1. HERO / WELCOME SECTION     -->
+  <!-- ============================= -->
+  <header class="hero" id="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">✨ a little something just for you ✨</p>
+      <h1 class="hero-title">For My Favorite Girl,<br><span class="hero-name">Tenaya Smith</span></h1>
+      <p class="hero-subtitle">A little corner of the internet made just for you.</p>
+
+      <button class="btn btn-primary hero-btn" id="openLoveNotes">
+        Open Your Love Notes
+      </button>
+    </div>
+
+    <!-- scroll cue -->
+    <div class="scroll-cue" aria-hidden="true">
+      <span></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================== -->
+    <!-- 2. REASONS I LOVE YOU SECTION       -->
+    <!-- ================================== -->
+    <section class="reasons-section" id="reasons">
+      <h2 class="section-title">Reasons I Love You</h2>
+      <p class="section-subtitle">Tap the button whenever you need a reminder of how much you mean to me.</p>
+
+      <!-- Love reason card -->
+      <div class="reason-card" id="reasonCard">
+        <div class="reason-card-glow" aria-hidden="true"></div>
+        <p class="reason-counter" id="reasonCounter">Reason #0 of forever</p>
+        <p class="reason-text" id="reasonText">Click the button below for your first reason 💕</p>
+      </div>
+
+      <button class="btn btn-primary reason-btn" id="reasonBtn">
+        Give Me a Reason 💗
+      </button>
+
+      <!-- Mini love meter -->
+      <div class="love-meter-wrap">
+        <p class="love-meter-label" id="loveMeterLabel">Love Meter</p>
+        <div class="love-meter-track" role="progressbar" aria-label="Love Meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loveMeterTrack">
+          <div class="love-meter-fill" id="loveMeterFill"></div>
+        </div>
+      </div>
+
+      <!-- Fun interactive extras -->
+      <div class="extras-row">
+        <button class="btn btn-ghost" id="kissBtn">Send a Kiss 💋</button>
+        <button class="btn btn-ghost" id="replayBtn">Replay Intro ✨</button>
+      </div>
+
+      <!-- Secret unlock feature: hidden until 10 clicks -->
+      <div class="secret-box" id="secretBox" aria-hidden="true">
+        <div class="secret-sparkles" aria-hidden="true">
+          <span>✨</span><span>✨</span><span>✨</span><span>✨</span>
+        </div>
+        <p class="secret-text">
+          You found the secret message 💕 I could press this button forever and still never run out of reasons to love you.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================= -->
+    <!-- 6. FINAL / CLOSING SECTION    -->
+    <!-- ============================= -->
+    <section class="final-section" id="finalSection">
+      <h2 class="section-title">One More Thing&hellip;</h2>
+      <p class="final-text">
+        No matter how many reasons appear, the truth is simple: I&rsquo;m grateful I get to love you.
+      </p>
+
+      <button class="btn btn-primary send-love-btn" id="sendLoveBtn">
+        Send Love 💕
+      </button>
+
+      <p class="love-sent-msg" id="loveSentMsg" aria-live="polite"></p>
+    </section>
+
+    <footer class="site-footer">
+      <p>made with 💗 — for Tenaya, my favorite girl</p>
+    </footer>
+  </main>
+
+  <!-- Floating hearts spawn layer for click bursts (separate from background decor) -->
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
